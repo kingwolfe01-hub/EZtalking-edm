@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EZTalking AI 英語口說平台 - 補習班數位轉型首選</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'Poppins', 'sans-serif'],
+                        poppins: ['Poppins', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#1e1b4b',
+                            emerald: '#10b981',
+                            cyan: '#06b6d4',
+                            amber: '#f59e0b',
+                            line: '#06C755'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        /* 美化手機滑動條 */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #06b6d4;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex justify-center">
+
+    <!-- 主手機容器：精準適配所有行動裝置 -->
+    <div class="w-full max-w-md bg-slate-50 min-h-screen shadow-2xl flex flex-col justify-between relative overflow-hidden">
+        
+        <!-- 頂部高質感 Banner 區 -->
+        <header class="relative bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 text-white px-6 py-10 rounded-b-[2.5rem] shadow-lg">
+            <div class="absolute inset-0 opacity-5">
+                <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            </div>
+            
+            <div class="relative z-10 space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="bg-white/10 backdrop-blur-md text-indigo-200 font-black px-3 py-1 rounded-full text-xs tracking-wider font-poppins border border-white/10">
+                        EZTalking AI
+                    </span>
+                    <span class="text-xs text-amber-400 font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-award"></i> 市佔第一首選
+                    </span>
+                </div>
+                
+                <h1 class="text-2xl font-black leading-tight tracking-tight">
+                    讓 AI 成為頂尖助教！<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400 font-black">
+                        招生留班致勝方案
+                    </span>
+                </h1>
+                
+                <p class="text-slate-300 text-xs leading-relaxed">
+                    免換您原有教材！EZTalking 協助將傳統課程秒變「AI 數位高科技系統」，讓亮眼口說數據成為家長續班的最強說服力。
+                </p>
+                
+                <div class="flex gap-2 pt-1">
+                    <a href="#demo-form" class="bg-emerald-500 active:scale-95 text-slate-950 px-4 py-2.5 rounded-xl font-bold shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5 text-xs flex-1">
+                        <span>預約 1對1 到班體驗</span>
+                        <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                    </a>
+                    <a href="#calculator-section" class="bg-white/10 active:scale-95 text-white border border-white/20 px-4 py-2.5 rounded-xl font-semibold transition-all text-xs text-center flex-1">
+                        計算省時效益
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- 快速指標與數據 -->
+        <main class="px-5 py-6 space-y-8 flex-1">
+            
+            <!-- 數據實證卡片 -->
+            <section class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <h3 class="text-xs font-extrabold text-slate-400 tracking-wider mb-3 flex items-center gap-1.5 uppercase">
+                    <i class="fa-solid fa-chart-line text-cyan-500"></i> 全台市場實證數據
+                </h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-[10px] block font-medium">授權補習班</span>
+                        <span class="text-lg font-black text-indigo-900 mt-0.5 block">800+ 家</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-[10px] block font-medium">公私立學校</span>
+                        <span class="text-lg font-black text-indigo-900 mt-0.5 block">180+ 所</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-[10px] block font-medium">每月付費學生</span>
+                        <span class="text-lg font-black text-emerald-600 mt-0.5 block">5 萬+ 名</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-[10px] block font-medium">日平均使用</span>
+                        <span class="text-lg font-black text-cyan-600 mt-0.5 block">80,000+ 次</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI 紅綠燈口說模擬體驗區 -->
+            <section class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+                <div class="space-y-1">
+                    <span class="text-indigo-600 font-extrabold text-xs tracking-wider block">🗣️ 核心功能動態展示</span>
+                    <h3 class="text-lg font-bold text-slate-900">獨創「紅綠燈發音定位」</h3>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        點擊下方模擬按鈕，親自體驗 AI 瞬間為學生的發音細節進行逐字診斷。
+                    </p>
+                </div>
+
+                <!-- 模擬手機畫面 -->
+                <div class="border border-slate-200 rounded-xl bg-slate-50 p-4 shadow-inner space-y-3 relative">
+                    <div class="flex justify-between items-center text-[10px]">
+                        <span class="bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded font-medium">學生讀出："If I start a board."</span>
+                        <span class="text-indigo-600 font-bold flex items-center gap-0.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i> AI 分析
+                        </span>
+                    </div>
+
+                    <!-- 狀態一：未播放 (Idle) -->
+                    <div id="sim-idle" class="flex flex-col items-center justify-center py-6 bg-white rounded-xl border border-dashed border-slate-300">
+                        <button 
+                            onclick="runSimulator()"
+                            class="bg-indigo-600 active:scale-90 hover:bg-indigo-700 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all"
+                        >
+                            <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                        </button>
+                        <p class="text-xs font-semibold text-slate-600 mt-2">點擊模擬學生錄音與 AI 分析</p>
+                    </div>
+
+                    <!-- 狀態二：分析中 (Loading) -->
+                    <div id="sim-playing" class="hidden flex flex-col items-center justify-center py-6 bg-white rounded-xl border border-indigo-100">
+                        <div class="flex space-x-1 mb-3 h-6 items-end">
+                            <div class="w-1 bg-indigo-500 rounded animate-bounce h-3/5" style="animation-delay: 0.1s;"></div>
+                            <div class="w-1 bg-indigo-600 rounded animate-bounce h-full" style="animation-delay: 0.3s;"></div>
+                            <div class="w-1 bg-indigo-500 rounded animate-bounce h-2/5" style="animation-delay: 0.2s;"></div>
+                            <div class="w-1 bg-indigo-600 rounded animate-bounce h-4/5" style="animation-delay: 0.4s;"></div>
+                        </div>
+                        <p class="text-xs font-semibold text-indigo-600 animate-pulse">AI 正在進行逐字與語法分析...</p>
+                    </div>
+
+                    <!-- 狀態三：分析完成 (Result) -->
+                    <div id="sim-analyzed" class="hidden bg-white p-3 rounded-xl border border-slate-200 space-y-3 animate-fade-in text-xs">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xl font-black text-amber-500">76</span>
+                                <span class="text-[10px] text-slate-400">口說評分</span>
+                            </div>
+                            <button 
+                                onclick="resetSimulator()"
+                                class="text-[10px] text-slate-500 hover:text-indigo-600 flex items-center gap-0.5"
+                            >
+                                <i class="fa-solid fa-rotate-right"></i> 重設
+                            </button>
+                        </div>
+
+                        <!-- 紅綠燈發音 -->
+                        <div>
+                            <p class="text-[10px] text-slate-400 mb-1.5 font-medium">🗣️ 請點選單字看詳細反饋：</p>
+                            <div class="flex flex-wrap gap-1.5 font-bold">
+                                <button onclick="updateWordFeedback(0)" id="word-btn-0" class="word-btn px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100">If</button>
+                                <button onclick="updateWordFeedback(1)" id="word-btn-1" class="word-btn px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100">I</button>
+                                <button onclick="updateWordFeedback(2)" id="word-btn-2" class="word-btn px-2 py-1 rounded bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100">start</button>
+                                <button onclick="updateWordFeedback(3)" id="word-btn-3" class="word-btn px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100">a</button>
+                                <button onclick="updateWordFeedback(4)" id="word-btn-4" class="word-btn px-2 py-1 rounded bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 ring-1 ring-rose-300 animate-pulse">board</button>
+                            </div>
+                        </div>
+
+                        <!-- 回饋詳解區 -->
+                        <div id="word-feedback-box" class="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-[11px] text-slate-500">
+                            <p class="text-center py-1">
+                                <i class="fa-solid fa-arrow-pointer mr-1 text-slate-400 animate-bounce"></i>
+                                點擊上方任何一個發音單字查看 AI 分析
+                            </p>
+                        </div>
+
+                        <!-- AI 語意增強 -->
+                        <div class="p-2.5 bg-indigo-50 rounded-lg border border-indigo-100/50 text-[11px] text-slate-600 leading-relaxed">
+                            <span class="font-bold text-indigo-800 flex items-center gap-0.5 mb-1">
+                                <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i> AI 語法與完整性建議
+                            </span>
+                            原意不完整。AI 建議修正為：<br>
+                            <span class="text-emerald-600 font-bold italic">"If I start a board game."</span> (如果是玩桌遊)
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 減負效益計算機 -->
+            <section id="calculator-section" class="bg-indigo-950 text-white p-5 rounded-2xl shadow-md space-y-4">
+                <div class="space-y-1">
+                    <span class="text-cyan-400 font-extrabold text-xs tracking-wider block">💰 主任效益算盤</span>
+                    <h3 class="text-lg font-bold text-white">EZTalking 為您省下多少？</h3>
+                    <p class="text-indigo-200 text-xs leading-relaxed">
+                        拖動下方滑桿輸入貴班現狀，試算 AI 將為您和老師減輕多少工作負擔！
+                    </p>
+                </div>
+
+                <div class="space-y-4 pt-1">
+                    <!-- 滑桿 1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">學生總人數</span>
+                            <span class="text-cyan-400 font-bold" id="val-students">120 人</span>
+                        </div>
+                        <input 
+                            type="range" 
+                            min="20" 
+                            max="500" 
+                            value="120" 
+                            id="slider-students"
+                            oninput="calculateSavings()"
+                            class="w-full accent-cyan-400 h-1 bg-indigo-900 rounded-lg appearance-none cursor-pointer"
+                        >
+                    </div>
+
+                    <!-- 滑桿 2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">每生每月口說作業次數</span>
+                            <span class="text-cyan-400 font-bold" id="val-homework">4 次</span>
+                        </div>
+                        <input 
+                            type="range" 
+                            min="1" 
+                            max="10" 
+                            value="4" 
+                            id="slider-homework"
+                            oninput="calculateSavings()"
+                            class="w-full accent-cyan-400 h-1 bg-indigo-900 rounded-lg appearance-none cursor-pointer"
+                        >
+                    </div>
+
+                    <!-- 滑桿 3 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-300">人工細改1份耗時</span>
+                            <span class="text-cyan-400 font-bold" id="val-time">5 分鐘</span>
+                        </div>
+                        <input 
+                            type="range" 
+                            min="2" 
+                            max="15" 
+                            value="5" 
+                            id="slider-time"
+                            oninput="calculateSavings()"
+                            class="w-full accent-cyan-400 h-1 bg-indigo-900 rounded-lg appearance-none cursor-pointer"
+                        >
+                    </div>
+                </div>
+
+                <!-- 計算成果 -->
+                <div class="bg-slate-900/50 p-4 rounded-xl border border-white/5 text-center space-y-1">
+                    <span class="text-indigo-300 text-[11px] font-semibold block">老師每月省下批改口說時間：</span>
+                    <div class="flex items-baseline justify-center gap-0.5">
+                        <span class="text-3xl font-black text-emerald-400" id="val-hours">32</span>
+                        <span class="text-xs text-white font-bold">小時 / 月</span>
+                    </div>
+                    <div class="border-t border-indigo-900/60 my-2 pt-2">
+                        <span class="text-slate-400 text-[10px] block">釋放的教師勞力薪資價值：</span>
+                        <span class="text-lg font-bold text-cyan-300" id="val-money">約 NT$ 7,040 元</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 教學模式轉變對比 -->
+            <section class="space-y-3">
+                <h3 class="text-sm font-black text-slate-400 tracking-wider flex items-center gap-1.5 uppercase">
+                    <i class="fa-solid fa-right-left text-indigo-500"></i> 引進 EZTalking 的前後對比
+                </h3>
+                
+                <div class="space-y-3 text-xs">
+                    <!-- 學生 -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                        <div class="flex items-center gap-1.5 font-bold text-slate-800">
+                            <i class="fa-solid fa-user-graduate text-indigo-600"></i> 學生的學習模式
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-rose-50 text-rose-700 p-2 rounded-lg border border-rose-100">
+                                <span class="font-bold block">引進前 (被動死板)</span>
+                                回家不開口，功課敷衍隨便唸，不知道自己發音錯在哪裡。
+                            </div>
+                            <div class="bg-emerald-50 text-emerald-700 p-2 rounded-lg border border-emerald-100">
+                                <span class="font-bold block">引進後 (自主趣味)</span>
+                                像玩遊戲般挑戰 AI 口說得分，獲得紅綠燈即時糾錯，成就感大增！
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 老師 -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm space-y-2">
+                        <div class="flex items-center gap-1.5 font-bold text-slate-800">
+                            <i class="fa-solid fa-chalkboard-user text-indigo-600"></i> 老師的教學模式
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="bg-rose-50 text-rose-700 p-2 rounded-lg border border-rose-100">
+                                <span class="font-bold block">引進前 (繁瑣耗時)</span>
+                                聽幾十位學生音檔聽到耳朵痛，還要寫點評，批改作業花費數小時。
+                            </div>
+                            <div class="bg-emerald-50 text-emerald-700 p-2 rounded-lg border border-emerald-100">
+                                <span class="font-bold block">引進後 (極速高效)</span>
+                                1秒派發任務，AI 智慧秒改。透過後台報表專注精準輔導落後生。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 預約諮詢表單：一鍵發送預約至 LINE -->
+            <section id="demo-form" class="bg-white p-5 rounded-2xl border border-indigo-200 shadow-lg space-y-4 scroll-mt-6">
+                <div class="text-center space-y-1">
+                    <span class="bg-brand-line/10 text-brand-line text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider inline-block">
+                        <i class="fa-brands fa-line mr-1"></i> LINE 一鍵快速預約
+                    </span>
+                    <h3 class="text-lg font-bold text-slate-900">預約 1 對 1 免費到班演示</h3>
+                    <p class="text-slate-500 text-xs">
+                        填寫下方基本資訊後，系統將自動啟動您的 LINE，請選擇傳送給專員即可完成預約！
+                    </p>
+                </div>
+
+                <form id="booking-form" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-600 block">補習班名稱</label>
+                        <input 
+                            type="text" 
+                            id="form-school"
+                            required
+                            placeholder="例如：吉的堡美語信義分校"
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-slate-600 block">聯絡人姓名</label>
+                            <input 
+                                type="text" 
+                                id="form-name"
+                                required
+                                placeholder="陳主任 / 林老師"
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            >
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-slate-600 block">您的職位</label>
+                            <select 
+                                id="form-role"
+                                class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                            >
+                                <option>主任/校長</option>
+                                <option>班主任</option>
+                                <option>教務主管</option>
+                                <option>美語老師</option>
+                                <option>其他</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-slate-600 block">聯絡電話</label>
+                        <input 
+                            type="tel" 
+                            id="form-phone"
+                            required
+                            placeholder="例如：0912-345-678"
+                            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        >
+                    </div>
+
+                    <button 
+                        type="submit"
+                        class="w-full bg-[#06C755] hover:bg-[#05B34C] active:scale-95 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all text-xs flex items-center justify-center gap-2 mt-4"
+                    >
+                        <i class="fa-brands fa-line text-lg"></i>
+                        <span>填好資料，開啟 LINE 傳送預約</span>
+                    </button>
+                    
+                    <p class="text-[9px] text-slate-400 text-center">
+                        ※ 我們致力於保護您的隱私，此表單僅用於產生與您的對話，絕不透露給第三方。
+                    </p>
+                </form>
+
+                <!-- 表單成功提示 (預設隱藏) -->
+                <div id="form-success" class="hidden text-center py-6 space-y-3 animate-fade-in">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto">
+                        <i class="fa-regular fa-circle-check"></i>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-900">已為您格式化預約內容！</h4>
+                    <p class="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
+                        親愛的 <span id="success-name" class="font-bold text-indigo-900">主任</span> 您好，系統已為您開啟手機上的 LINE。請在 LINE 中選擇您的服務專員並點擊「送出」，專員將在第一時間為您確認預約！
+                    </p>
+                    <button 
+                        onclick="resetForm()"
+                        class="text-[10px] text-indigo-600 hover:underline"
+                    >
+                        重新填寫資料
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-slate-500 py-6 text-center text-[10px] border-t border-slate-800">
+            <p class="text-white font-bold tracking-widest text-xs font-poppins">EZTalking AI 英語口說平台</p>
+            <p class="mt-1">© 2026 EZTalking. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- ==========================================
+         JavaScript 邏輯處理 (Vanilla JS)
+         ========================================== -->
+    <script>
+        const wordData = [
+            { text: "If", status: "green", score: 98, detail: "發音完美！元音與輔音咬字清晰無比。" },
+            { text: "I", status: "green", score: 95, detail: "發音完美！雙元音 /aɪ/ 飽滿度足夠。" },
+            { text: "start", status: "yellow", score: 72, detail: "稍有瑕疵。注意 /s/ 的無聲送氣音不要拉得太長。" },
+            { text: "a", status: "green", score: 91, detail: "發音良好！弱讀自然。" },
+            { text: "board", status: "red", score: 45, detail: "發音錯誤！結尾的 /d/ 輔音缺失，且 /ɔː/ 捲舌過度，容易被聽成 'bore'。" }
+        ];
+
+        function runSimulator() {
+            document.getElementById('sim-idle').classList.add('hidden');
+            document.getElementById('sim-playing').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('sim-playing').classList.add('hidden');
+                document.getElementById('sim-analyzed').classList.remove('hidden');
+                resetWordFeedback();
+            }, 1500);
+        }
+
+        function resetSimulator() {
+            document.getElementById('sim-analyzed').classList.add('hidden');
+            document.getElementById('sim-playing').classList.add('hidden');
+            document.getElementById('sim-idle').classList.remove('hidden');
+        }
+
+        function resetWordFeedback() {
+            const feedbackBox = document.getElementById('word-feedback-box');
+            feedbackBox.innerHTML = `
+                <p class="text-center py-1">
+                    <i class="fa-solid fa-arrow-pointer mr-1 text-slate-400 animate-bounce"></i>
+                    點擊上方任何一個發音單字查看 AI 分析
+                </p>
+            `;
+            document.querySelectorAll('.word-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500', 'scale-105');
+            });
+        }
+
+        function updateWordFeedback(index) {
+            document.querySelectorAll('.word-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500', 'scale-105');
+            });
+
+            const activeBtn = document.getElementById(`word-btn-${index}`);
+            activeBtn.classList.add('ring-2', 'ring-indigo-500', 'scale-105');
+
+            const item = wordData[index];
+            const feedbackBox = document.getElementById('word-feedback-box');
+            
+            let statusBadge = '';
+            if (item.status === 'green') {
+                statusBadge = '<span class="text-emerald-700 bg-emerald-100 px-1 py-0.5 rounded font-bold">完美</span>';
+            } else if (item.status === 'yellow') {
+                statusBadge = '<span class="text-amber-700 bg-amber-100 px-1 py-0.5 rounded font-bold">佳</span>';
+            } else {
+                statusBadge = '<span class="text-rose-700 bg-rose-100 px-1 py-0.5 rounded font-bold">需改善</span>';
+            }
+
+            feedbackBox.innerHTML = `
+                <div class="animate-fade-in space-y-1 text-left">
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-slate-800">單字："${item.text}"</span>
+                        <div class="flex items-center gap-1">
+                            ${statusBadge}
+                            <span class="font-bold text-slate-700">${item.score} 分</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">${item.detail}</p>
+                </div>
+            `;
+        }
+
+        function calculateSavings() {
+            const studentCount = parseInt(document.getElementById('slider-students').value);
+            const homeworkPerMonth = parseInt(document.getElementById('slider-homework').value);
+            const gradingTime = parseInt(document.getElementById('slider-time').value);
+
+            document.getElementById('val-students').innerText = `${studentCount} 人`;
+            document.getElementById('val-homework').innerText = `${homeworkPerMonth} 次`;
+            document.getElementById('val-time').innerText = `${gradingTime} 分鐘`;
+
+            const manualTimeMinutes = studentCount * homeworkPerMonth * gradingTime;
+            const ezTimeMinutes = studentCount * homeworkPerMonth * 1; 
+
+            const hoursSaved = Math.round((manualTimeMinutes - ezTimeMinutes) / 60);
+            const estimatedValue = hoursSaved * 220; 
+
+            document.getElementById('val-hours').innerText = hoursSaved;
+            document.getElementById('val-money').innerText = `約 NT$ ${estimatedValue.toLocaleString()} 元 / 月`;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const schoolName = document.getElementById('form-school').value;
+            const contactName = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+            const role = document.getElementById('form-role').value;
+
+            if(!schoolName || !contactName || !phone) return;
+
+            // 1. 建立完美的預約格式訊息文字 (適合 LINE 閱讀)
+            const message = `你好！我對 EZTalking AI 英語口說平台很感興趣，想要預約免費 1 對 1 到班產品示範與系統試用。\n\n` +
+                            `【預約資料如下】\n` +
+                            `• 補習班名稱：${schoolName}\n` +
+                            `• 聯絡人姓名：${contactName}\n` +
+                            `• 您的職位：${role}\n` +
+                            `• 聯絡人電話：${phone}\n\n` +
+                            `（請直接傳送此預約訊息給我，我將儘速回覆您確認到班演示時間！祝 班務昌隆！）`;
+
+            // 2. 利用 LINE URL Scheme 開啟 LINE 並帶入預填文字
+            const lineUrl = `https://line.me/R/msg/text/?${encodeURIComponent(message)}`;
+            
+            // 3. 在新視窗中開啟，自動喚起手機 LINE
+            window.open(lineUrl, '_blank');
+
+            // 4. 變更網頁介面為成功狀態
+            document.getElementById('booking-form').classList.add('hidden');
+            const successDiv = document.getElementById('form-success');
+            successDiv.classList.remove('hidden');
+            document.getElementById('success-name').innerText = contactName;
+        }
+
+        function resetForm() {
+            document.getElementById('booking-form').reset();
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('form-success').classList.add('hidden');
+        }
+
+        // 初始載入執行一次計算
+        window.onload = function() {
+            calculateSavings();
+        };
+    </script>
+</body>
+</html>
